@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Играть в Зимнюю Змейку - Онлайн игра</title>
+    <link rel="stylesheet" href="game-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/icon.png">
+</head>
+<body>
+    <!-- Навигация на странице игры -->
+    <header class="game-header">
+        <div class="container">
+            <nav class="game-nav">
+                <a href="index.html" class="back-home">
+                    <i class="fas fa-arrow-left"></i> На главную
+                </a>
+                <div class="game-title">
+                    <i class="fas fa-snowflake"></i>
+                    <span>Играть в Зимнюю Змейку</span>
+                </div>
+                <button class="fullscreen-btn" id="fullscreenBtn">
+                    <i class="fas fa-expand"></i> На весь экран
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="game-main">
+        <div class="container">
+            <div class="game-wrapper">
+                <!-- Левая панель с игрой -->
+                <div class="game-left">
+                    <div class="game-container">
+                        <canvas id="gameCanvas" width="600" height="600"></canvas>
+                        <div class="game-message" id="gameMessage"></div>
+                        <div class="game-overlay" id="gameOverScreen">
+                            <h2 class="overlay-title">ИГРА ОКОНЧЕНА!</h2>
+                            <p class="overlay-text">Ваш счет: <span id="finalScore">0</span></p>
+                            <button class="game-btn" id="playAgainBtn">
+                                <i class="fas fa-redo"></i> ИГРАТЬ СНОВА
+                            </button>
+                        </div>
+                        <div class="game-overlay" id="pauseScreen">
+                            <h2 class="overlay-title" style="color: #ff9800;">
+                                <i class="fas fa-pause"></i> ПАУЗА
+                            </h2>
+                            <p class="overlay-text">Нажмите ПРОБЕЛ для продолжения</p>
+                            <button class="game-btn" id="resumeBtn">
+                                <i class="fas fa-play"></i> ПРОДОЛЖИТЬ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая панель с управлением -->
+                <div class="game-right">
+                    <div class="game-stats">
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Очки</div>
+                                <div id="score" class="stat-value">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Рекорд</div>
+                                <div id="highScore" class="stat-value">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Уровень</div>
+                                <div id="level" class="stat-value">1</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">
+                                <i class="fas fa-ruler-vertical"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Длина</div>
+                                <div id="length" class="stat-value">3</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-controls">
+                        <div class="control-buttons">
+                            <button class="game-btn btn-start" id="startBtn">
+                                <i class="fas fa-play"></i> СТАРТ
+                            </button>
+                            <button class="game-btn btn-pause" id="pauseBtn" disabled>
+                                <i class="fas fa-pause"></i> ПАУЗА
+                            </button>
+                            <button class="game-btn btn-restart" id="restartBtn">
+                                <i class="fas fa-redo"></i> ЗАНОВО
+                            </button>
+                        </div>
+
+                        <div class="speed-control">
+                            <h3><i class="fas fa-tachometer-alt"></i> Скорость игры</h3>
+                            <div class="slider-container">
+                                <input type="range" min="60" max="300" value="120" 
+                                       class="speed-slider" id="speedSlider">
+                                <div class="speed-labels">
+                                    <span>Медленно</span>
+                                    <span id="speedValue">Средняя</span>
+                                    <span>Быстро</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mobile-controls" id="mobileControls">
+                            <h3><i class="fas fa-mobile-alt"></i> Управление на телефоне</h3>
+                            <div class="mobile-buttons">
+                                <button class="mobile-btn btn-up" data-direction="up">
+                                    <i class="fas fa-arrow-up"></i>
+                                </button>
+                                <div class="mobile-row">
+                                    <button class="mobile-btn btn-left" data-direction="left">
+                                        <i class="fas fa-arrow-left"></i>
+                                    </button>
+                                    <button class="mobile-btn btn-down" data-direction="down">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </button>
+                                    <button class="mobile-btn btn-right" data-direction="right">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="keyboard-controls">
+                            <h3><i class="fas fa-keyboard"></i> Управление на клавиатуре</h3>
+                            <div class="key-grid">
+                                <div class="key-item">
+                                    <div class="key">↑</div>
+                                    <div class="key-label">Вверх</div>
+                                </div>
+                                <div class="key-item">
+                                    <div class="key">↓</div>
+                                    <div class="key-label">Вниз</div>
+                                </div>
+                                <div class="key-item">
+                                    <div class="key">←</div>
+                                    <div class="key-label">Влево</div>
+                                </div>
+                                <div class="key-item">
+                                    <div class="key">→</div>
+                                    <div class="key-label">Вправо</div>
+                                </div>
+                                <div class="key-item">
+                                    <div class="key">W/A/S/D</div>
+                                    <div class="key-label">Альтернатива</div>
+                                </div>
+                                <div class="key-item">
+                                    <div class="key">ПРОБЕЛ</div>
+                                    <div class="key-label">Пауза</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-tips">
+                        <h3><i class="fas fa-lightbulb"></i> Советы по игре</h3>
+                        <ul>
+                            <li>❄️ Обычные снежинки дают +1 очко</li>
+                            <li>🔵 Большие снежинки дают +3 очка</li>
+                            <li>🟡 Золотые снежинки дают +5 очков</li>
+                            <li>📈 Каждые 5 очков повышают уровень</li>
+                            <li>💾 Рекорд сохраняется автоматически</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="game-footer">
+        <div class="container">
+            <p>Зимняя Змейка © 2023 | Бесплатная браузерная игра | 
+               <a href="index.html">Вернуться на главную</a>
+            </p>
+            <div class="share-buttons">
+                <span>Поделиться игрой:</span>
+                <button class="share-btn" onclick="shareGame('vk')">
+                    <i class="fab fa-vk"></i>
+                </button>
+                <button class="share-btn" onclick="shareGame('telegram')">
+                    <i class="fab fa-telegram"></i>
+                </button>
+                <button class="share-btn" onclick="shareGame('twitter')">
+                    <i class="fab fa-twitter"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключаем JavaScript -->
+    <script src="game-script.js"></script>
+    <script>
+        // Функция для кнопки "На весь экран"
+        document.getElementById('fullscreenBtn').addEventListener('click', function() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.mozRequestFullScreen) {
+                    elem.mozRequestFullScreen();
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                } else if (elem.msRequestFullscreen) {
+                    elem.msRequestFullscreen();
+                }
+                this.innerHTML = '<i class="fas fa-compress"></i> Обычный экран';
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+                this.innerHTML = '<i class="fas fa-expand"></i> На весь экран';
+            }
+        });
+
+        // Функции для кнопок "Поделиться"
+        function shareGame(platform) {
+            const url = window.location.href;
+            const title = 'Зимняя Змейка - классная игра онлайн!';
+            const text = 'Я играю в Зимнюю Змейку и набрал уже ' + document.getElementById('score').textContent + ' очков! Присоединяйся!';
+            
+            let shareUrl;
+            switch(platform) {
+                case 'vk':
+                    shareUrl = `https://vk.com/share.php?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}&description=${encodeURIComponent(text)}`;
+                    break;
+                case 'telegram':
+                    shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+                    break;
+            }
+            
+            window.open(shareUrl, '_blank', 'width=600,height=400');
+        }
+
+        // Кнопки управления для мобильных устройств
+        document.querySelectorAll('.mobile-btn').forEach(button => {
+            button.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const direction = this.getAttribute('data-direction');
+                const event = new KeyboardEvent('keydown', {
+                    key: direction === 'up' ? 'ArrowUp' :
+                         direction === 'down' ? 'ArrowDown' :
+                         direction === 'left' ? 'ArrowLeft' : 'ArrowRight'
+                });
+                document.dispatchEvent(event);
+            });
+        });
+    </script>
+</body>
+</html>

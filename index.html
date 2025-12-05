@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зимняя Змейка - Классическая игра онлайн</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/icon.png">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-snowflake"></i>
+                    <span>Зимняя Змейка</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#game">Играть</a></li>
+                    <li><a href="#about">Об игре</a></li>
+                    <li><a href="#controls">Управление</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+                <button class="play-btn" onclick="window.location.href='game.html'">
+                    <i class="fas fa-play"></i> Играть онлайн
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Зимняя Змейка</h1>
+                <p class="hero-subtitle">Классическая игра в новой зимней атмосфере</p>
+                <p class="hero-description">
+                    Соберите снежинки, увеличьте длину змейки и установите новый рекорд!
+                    Бесплатная игра в браузере без регистрации.
+                </p>
+                <div class="hero-buttons">
+                    <a href="game.html" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i> Играть сейчас
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i> Узнать больше
+                    </a>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span>Игроков онлайн: <strong>1,234</strong></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-trophy"></i>
+                        <span>Рекорд: <strong>8,542</strong></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Игр сыграно: <strong>45,678</strong></span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="game-preview">
+                    <!-- Здесь можно разместить скриншот игры или анимацию -->
+                    <div class="preview-screen">
+                        <div class="preview-snake"></div>
+                        <div class="preview-snowflake"></div>
+                        <div class="preview-snowflake"></div>
+                        <div class="preview-snowflake"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Об игре -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">О зимней змейке</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        <strong>Зимняя Змейка</strong> - это современная версия классической игры "Змейка" 
+                        с красивой зимней графикой и увлекательным геймплеем.
+                    </p>
+                    <p>
+                        Вас ждут снежинки разных типов, плавное управление, система уровней 
+                        и сохранение рекордов. Игра полностью бесплатна и не требует установки!
+                    </p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-snowflake"></i>
+                            <h3>Зимняя атмосфера</h3>
+                            <p>Снежинки, ледяные эффекты, зимние цвета</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Прогресс</h3>
+                            <p>Система уровней и сохранение рекордов</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Быстрая игра</h3>
+                            <p>Мгновенная реакция на управление</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-globe"></i>
+                            <h3>Доступность</h3>
+                            <p>Играйте на любом устройстве в браузере</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Управление -->
+    <section class="controls-section" id="controls">
+        <div class="container">
+            <h2 class="section-title">Управление</h2>
+            <div class="controls-grid">
+                <div class="control-card">
+                    <div class="control-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h3>Клавиатура</h3>
+                    <p>Используйте стрелки ←↑→↓ или WASD для управления</p>
+                </div>
+                <div class="control-card">
+                    <div class="control-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Сенсорный экран</h3>
+                    <p>На телефонах используйте виртуальные кнопки</p>
+                </div>
+                <div class="control-card">
+                    <div class="control-icon">
+                        <i class="fas fa-pause-circle"></i>
+                    </div>
+                    <h3>Пауза</h3>
+                    <p>Пробел - поставить игру на паузу</p>
+                </div>
+                <div class="control-card">
+                    <div class="control-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Скорость</h3>
+                    <p>Настройте скорость игры под себя</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как играть -->
+    <section class="how-to-play">
+        <div class="container">
+            <h2 class="section-title">Как играть</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Запустите игру</h3>
+                    <p>Нажмите кнопку "Играть сейчас" выше</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Нажмите СТАРТ</h3>
+                    <p>Начните игру кнопкой СТАРТ</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Собирайте снежинки</h3>
+                    <p>Управляйте змейкой и собирайте снежинки</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Установите рекорд</h3>
+                    <p>Избегайте столкновений и набирайте очки!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Зимняя Змейка</h3>
+                    <p>Бесплатная браузерная игра в стиле классической змейки с зимней атмосферой.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="game.html">Играть</a></li>
+                        <li><a href="#about">Об игре</a></li>
+                        <li><a href="#controls">Управление</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Разработчик</h3>
+                    <p>Игра создана с использованием HTML5, CSS3 и JavaScript</p>
+                    <p>Для запуска нужен только современный браузер</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Зимняя Змейка. Все права защищены. | Игра для браузера</p>
+                <p class="browser-support">
+                    <i class="fab fa-chrome"></i>
+                    <i class="fab fa-firefox"></i>
+                    <i class="fab fa-safari"></i>
+                    <i class="fab fa-edge"></i>
+                    <i class="fab fa-opera"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
